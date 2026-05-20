@@ -1,21 +1,8 @@
-const CLAUDE_API_URL = 'https://api.anthropic.com/v1/messages'
-const MODEL = 'claude-sonnet-4-20250514'
-
-export async function callClaude({ apiKey, system, user, maxTokens = 1500 }) {
-  const response = await fetch(CLAUDE_API_URL, {
+export async function callClaude({ system, user, maxTokens = 1500 }) {
+  const response = await fetch('/api/claude', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true',
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: maxTokens,
-      system,
-      messages: [{ role: 'user', content: user }],
-    }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ system, user, maxTokens }),
   })
 
   if (!response.ok) {
@@ -27,22 +14,11 @@ export async function callClaude({ apiKey, system, user, maxTokens = 1500 }) {
   return data.content[0].text
 }
 
-export async function streamClaude({ apiKey, system, user, onChunk, maxTokens = 1500 }) {
-  const response = await fetch(CLAUDE_API_URL, {
+export async function streamClaude({ system, user, onChunk, maxTokens = 1500 }) {
+  const response = await fetch('/api/claude', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true',
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      max_tokens: maxTokens,
-      stream: true,
-      system,
-      messages: [{ role: 'user', content: user }],
-    }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ system, user, maxTokens, stream: true }),
   })
 
   if (!response.ok) {

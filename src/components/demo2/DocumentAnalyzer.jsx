@@ -52,7 +52,7 @@ Do not include any markdown formatting, backticks, or preamble — raw JSON only
 
 If a field cannot be found in the document, use null. Never invent data.`
 
-export default function DocumentAnalyzer({ apiKey }) {
+export default function DocumentAnalyzer() {
   const [file, setFile] = useState(null)
   const [dragging, setDragging] = useState(false)
   const [processing, setProcessing] = useState(false)
@@ -86,10 +86,6 @@ export default function DocumentAnalyzer({ apiKey }) {
 
   async function analyze() {
     if (!file) return
-    if (!apiKey) {
-      setError('Please enter your Anthropic API key in the top-right corner')
-      return
-    }
     setError('')
     setProcessing(true)
     setProgress(0)
@@ -113,7 +109,7 @@ export default function DocumentAnalyzer({ apiKey }) {
       setProgress(40)
       setStatusMsg('Analyzing with AI...')
 
-      const raw = await callClaude({ apiKey, system: SYSTEM, user: `Please analyze this fund document:\n\n${extracted}`, maxTokens: 1000 })
+      const raw = await callClaude({ system: SYSTEM, user: `Please analyze this fund document:\n\n${extracted}`, maxTokens: 1000 })
       setProgress(100)
 
       let parsed

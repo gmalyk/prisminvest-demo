@@ -58,7 +58,7 @@ function ActionBtn({ onClick, children }) {
   )
 }
 
-export default function PortfolioChat({ apiKey }) {
+export default function PortfolioChat() {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
@@ -73,16 +73,12 @@ export default function PortfolioChat({ apiKey }) {
   async function handleSend(question) {
     const q = question || input.trim()
     if (!q) return
-    if (!apiKey) {
-      setError('Please enter your Anthropic API key in the top-right corner')
-      return
-    }
     setError('')
     setInput('')
     setMessages((prev) => [...prev, { role: 'user', content: q }])
     setIsLoading(true)
     try {
-      const reply = await callClaude({ apiKey, system: SYSTEM, user: q, maxTokens: 1500 })
+      const reply = await callClaude({ system: SYSTEM, user: q, maxTokens: 1500 })
       setMessages((prev) => [...prev, { role: 'assistant', content: reply }])
     } catch (e) {
       setError(e.message)

@@ -2,7 +2,7 @@ import StatCards from './StatCards'
 import PortfolioTable from './PortfolioTable'
 import PortfolioChat from './PortfolioChat'
 
-export default function PortfolioDashboard({ apiKey }) {
+export default function PortfolioDashboard() {
   return (
     <div style={{ display: 'flex', height: 'calc(100vh - 64px)', overflow: 'hidden' }}>
       {/* Left Panel — 40% */}
@@ -49,7 +49,7 @@ export default function PortfolioDashboard({ apiKey }) {
           </p>
         </div>
         <div style={{ flex: 1, minHeight: 0 }}>
-          <PortfolioChat apiKey={apiKey} />
+          <PortfolioChat />
         </div>
       </div>
     </div>

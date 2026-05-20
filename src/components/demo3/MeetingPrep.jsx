@@ -67,7 +67,7 @@ function SkeletonLoader() {
   )
 }
 
-export default function MeetingPrep({ apiKey }) {
+export default function MeetingPrep() {
   const [fundName, setFundName] = useState('')
   const [strategy, setStrategy] = useState(STRATEGIES[0])
   const [geography, setGeography] = useState('')
@@ -80,7 +80,6 @@ export default function MeetingPrep({ apiKey }) {
 
   async function generate() {
     if (!fundName.trim()) { setError('Please enter a fund or manager name'); return }
-    if (!apiKey) { setError('Please enter your Anthropic API key in the top-right corner'); return }
     setError('')
     setLoading(true)
     setContent('')
@@ -98,7 +97,6 @@ Include: strategy overview, key areas to assess, 12-15 due diligence questions o
       let accumulated = ''
       try {
         await streamClaude({
-          apiKey,
           system: SYSTEM,
           user,
           maxTokens: 1500,
@@ -108,7 +106,7 @@ Include: strategy overview, key areas to assess, 12-15 due diligence questions o
           },
         })
       } catch {
-        const result = await callClaude({ apiKey, system: SYSTEM, user, maxTokens: 1500 })
+        const result = await callClaude({ system: SYSTEM, user, maxTokens: 1500 })
         setContent(result)
       }
     } catch (e) {
