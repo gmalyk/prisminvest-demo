@@ -1,0 +1,101 @@
+:root {
+  --bg-primary: #0B1120;
+  --bg-secondary: #131E35;
+  --bg-tertiary: #1C2B47;
+  --accent-gold: #C9A84C;
+  --accent-gold-light: #E8C97A;
+  --text-primary: #F0F4FF;
+  --text-secondary: #8A9DC0;
+  --text-muted: #4A5E80;
+  --border: #1E3054;
+  --success: #2ECC8F;
+  --warning: #E8A94A;
+  --danger: #E05C5C;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  min-width: 1024px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Typing indicator animation */
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.2; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.typing-dot {
+  animation: typingDot 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Shimmer animation for skeleton loader */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Progress bar animation */
+@keyframes progressFill {
+  0% { width: 0%; }
+  30% { width: 45%; }
+  60% { width: 75%; }
+  90% { width: 90%; }
+  100% { width: 95%; }
+}
+
+.progress-animate {
+  animation: progressFill 3s ease-out forwards;
+}
+
+/* Markdown-style rendering for AI responses */
+.ai-response strong { color: var(--accent-gold-light); }
+.ai-response ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.ai-response li { margin: 0.25rem 0; }
+.ai-response p + p { margin-top: 0.5rem; }
+
+/* Print styles for Review Card */
+@media print {
+  body { background: white; color: black; min-width: 0; }
+  .no-print { display: none !important; }
+  .print-card { background: white !important; color: black !important; border: 1px solid #ccc !important; }
+}
